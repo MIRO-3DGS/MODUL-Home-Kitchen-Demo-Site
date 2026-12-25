@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="bg" class="overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МОДУЛ (MODUL Home &amp; Kitchen) — Мебели, Кухни и Интериор</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              DEFAULT: '#183A37',
+              light: '#24524E',
+              accent: '#D97706',
+              sand: '#F5F2EB',
+              cream: '#FAF9F6'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #1C1917; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="overflow-x-hidden font-sans antialiased">
+
+  <!-- Top Bar -->
+  <div class="bg-brand text-white text-xs py-2 px-4 text-center">
+    Безплатна доставка над 400 € (782.33 лв.) • Бърз кредит с 0% лихва • Вземи от шоурум или с монтаж
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-extrabold text-lg">М</div>
+        <div class="leading-tight">
+          <div class="font-extrabold tracking-tight text-lg text-stone-900">МОДУЛ</div>
+          <div class="text-[10px] tracking-widest text-stone-500 uppercase font-semibold">Home &amp; Kitchen</div>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 order-2 md:order-3">
+        <button id="btn-open-favs" class="relative p-2.5 rounded-full hover:bg-stone-100 transition" aria-label="Любими">
+          <svg class="w-5 h-5 text-stone-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span id="fav-count" class="hidden absolute -top-0.5 -right-0.5 bg-amber-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="btn-open-cart" class="flex items-center gap-2 bg-stone-900 hover:bg-brand text-white px-3.5 py-2 rounded-full text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Количка</span>
+          <span id="cart-count" class="bg-amber-500 text-stone-950 text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="w-full md:w-auto md:flex-1 md:max-w-lg order-3 md:order-2">
+        <div class="relative">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="Търси кухня, диван, спалня, трапезария..." class="w-full pl-10 pr-4 py-2.5 bg-stone-100 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-brand/30" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="max-w-7xl mx-auto px-4 pt-6 pb-10">
+    <div class="relative rounded-3xl overflow-hidden bg-stone-900 min-h-[380px] sm:min-h-[460px] flex items-end">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Модерен дом" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent"></div>
+      <div class="relative z-10 p-6 sm:p-12 max-w-2xl text-white">
+        <span class="inline-block bg-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">Сезонна колекция</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">Мебели и кухни по твоя мярка.</h1>
+        <p class="text-stone-200 text-sm sm:text-base mb-6">Скандинавски минимализъм, модулни кухни с конфигуратор и цели интериорни решения за всяка стая — с цени в € и лв.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#catalog" class="bg-white text-stone-900 hover:bg-stone-100 font-semibold px-6 py-3 rounded-full text-sm transition">Разгледай каталога</a>
+          <a href="#configurator" class="bg-brand hover:bg-brand-light text-white border border-white/20 font-semibold px-6 py-3 rounded-full text-sm transition">Конфигурирай кухня</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Grid -->
+  <section class="max-w-7xl mx-auto px-4 pb-12">
+    <div class="flex items-end justify-between mb-5">
+      <div>
+        <h2 class="text-2xl font-bold text-stone-900">Пазарувай по стая</h2>
+        <p class="text-sm text-stone-500">Избери готови комплекти или отделни модули</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <button data-room="Кухни" class="room-btn group relative rounded-2xl overflow-hidden aspect-[4/3] text-left bg-stone-200">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Кухни" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white font-bold text-base sm:text-lg">Кухни</div>
+      </button>
+      <button data-room="Дневна" class="room-btn group relative rounded-2xl overflow-hidden aspect-[4/3] text-left bg-stone-200">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Дневна" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white font-bold text-base sm:text-lg">Дневна</div>
+      </button>
+      <button data-room="Спалня" class="room-btn group relative rounded-2xl overflow-hidden aspect-[4/3] text-left bg-stone-200">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80" alt="Спалня" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white font-bold text-base sm:text-lg">Спалня</div>
+      </button>
+      <button data-room="Трапезария" class="room-btn group relative rounded-2xl overflow-hidden aspect-[4/3] text-left bg-stone-200">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80" alt="Трапезария" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white font-bold text-base sm:text-lg">Трапезария</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Каталог мебели и стаи</h2>
+        <p class="text-sm text-stone-500 mt-1">Филтрирай по помещение или сортирай по цена</p>
+      </div>
+      <select id="sort-select" class="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-brand/30 self-start sm:self-auto">
+        <option value="featured">Препоръчани</option>
+        <option value="price-asc">Цена: ниска към висока</option>
+        <option value="price-desc">Цена: висока към ниска</option>
+      </select>
+    </div>
+
+    <!-- Category Pills (Horizontally scrollable on mobile) -->
+    <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+      <p class="text-stone-600 font-medium mb-3">Няма намерени продукти по зададените критерии.</p>
+      <button id="btn-reset-filters" class="bg-brand text-white px-5 py-2 rounded-full text-sm font-semibold">Изчисти филтрите</button>
+    </div>
+  </section>
+
+  <!-- Kitchen Configurator -->
+  <section id="configurator" class="bg-brand-sand border-y border-stone-200 py-14">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand">Интерактивен инструмент</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Конфигуратор за модулна кухня</h2>
+        <p class="text-sm text-stone-600 mt-1">Избери форма, цвят на вратичките, плот и дължина, за да видиш ориентировъчна цена.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Preview -->
+        <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-sm">
+          <div class="aspect-[16/10] bg-stone-200 relative overflow-hidden">
+            <img id="cfg-preview-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80" alt="Преглед на кухня" class="w-full h-full object-cover transition duration-300" />
+            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-stone-800" id="cfg-badge">Права кухня • 3.0 м</div>
+          </div>
+          <div class="p-5 flex flex-wrap items-center justify-between gap-4 border-t border-stone-100">
+            <div>
+              <div class="text-xs text-stone-500">Ориентировъчна цена</div>
+              <div id="cfg-price-eur" class="text-2xl font-extrabold text-brand">0 €</div>
+              <div id="cfg-price-bgn" class="text-xs text-stone-500">0.00 лв.</div>
+            </div>
+            <button id="btn-cfg-add" class="bg-stone-900 hover:bg-brand text-white font-semibold px-6 py-3 rounded-full text-sm transition">
+              Добави конфигурацията в количката
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-5">
+          <div>
+            <label class="block text-sm font-bold text-stone-800 mb-2">1. Оформление</label>
+            <div id="cfg-layouts" class="grid grid-cols-3 gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-800 mb-2">2. Цвят на вратичките</label>
+            <div id="cfg-colors" class="grid grid-cols-2 gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-800 mb-2">3. Работен плот</label>
+            <div id="cfg-tops" class="grid grid-cols-2 gap-2"></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-bold text-stone-800 mb-2">
+              <label for="cfg-length">4. Обща дължина</label>
+              <span id="cfg-length-val" class="text-brand">3.0 м</span>
+            </div>
+            <input id="cfg-length" type="range" min="1.8" max="5.4" step="0.3" value="3.0" class="w-full accent-brand" />
+            <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+              <span>1.8 м</span><span>3.6 м</span><span>5.4 м</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-300 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-6">
+      <div>
+        <div class="font-extrabold text-white text-lg">МОДУЛ Home &amp; Kitchen</div>
+        <p class="text-xs text-stone-400 mt-1">Демо (POC) онлайн магазин за мебели, кухни и интериорни решения.</p>
+      </div>
+      <div class="text-xs text-stone-400">
+        Курс за визуализация: 1 € = 1.95583 лв. • Всички поръчки в демото са симулирани.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quick-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div id="quick-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full sm:w-[420px] h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-stone-900">Твоята количка</h3>
+        <button id="btn-close-cart" class="p-2 hover:bg-stone-100 rounded-full" aria-label="Затвори">✕</button>
+      </div>
+      <div class="px-5 py-3 bg-stone-50 border-b border-stone-200">
+        <div id="free-shipping-text" class="text-xs font-medium text-stone-700 mb-1.5"></div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="free-shipping-bar" class="h-full bg-brand transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-stone-200 bg-white space-y-3">
+        <div class="flex justify-between items-baseline">
+          <span class="text-sm text-stone-600">Общо:</span>
+          <div class="text-right">
+            <div id="cart-total-eur" class="text-xl font-extrabold text-stone-900">0 €</div>
+            <div id="cart-total-bgn" class="text-xs text-stone-500">0.00 лв.</div>
+          </div>
+        </div>
+        <button id="btn-checkout" class="w-full bg-brand hover:bg-brand-light text-white font-semibold py-3 rounded-full text-sm transition">
+          Завърши поръчката (POC)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer -->
+  <div id="fav-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full sm:w-[400px] h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-stone-900">Любими продукти</h3>
+        <button id="btn-close-favs" class="p-2 hover:bg-stone-100 rounded-full" aria-label="Затвори">✕</button>
+      </div>
+      <div id="fav-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    (function () {
+      const EUR_TO_BGN = 1.95583;
+      const FREE_SHIPPING_EUR = 400;
+
+      const products = [
+        {
+          id: 'k1',
+          name: 'Модулна кухня „Скандинавия Бял Мат“',
+          category: 'Кухни',
+          priceEur: 1490,
+          dimensions: '280 × 60 × 216 см',
+          material: 'МДФ мат + плот дъб ламинат',
+          badge: 'Хит',
+          img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80',
+          desc: 'Завършена права кухня с плавно затваряне, вградени дръжки и място за свободностояща или вградена фурна.'
+        },
+        {
+          id: 'k2',
+          name: 'Ъглова кухня „Антрацит & Дъб“',
+          category: 'Кухни',
+          priceEur: 2190,
+          dimensions: '320 × 180 × 220 см',
+          material: 'Акрилен МДФ + термоплот 38 мм',
+          badge: 'Нов модел',
+          img: 'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=900&q=80',
+          desc: 'Модерна ъглова конфигурация с висок шкаф за уреди, лед осветление под горния ред и износоустойчив плот.'
+        },
+        {
+          id: 'k3',
+          name: 'Кухня с остров „Нордик Дъб“',
+          category: 'Кухни',
+          priceEur: 2890,
+          dimensions: '360 см + остров 160 × 90 см',
+          material: 'Естествен фурнир дъб + кварцов плот',
+          badge: 'Премиум',
+          img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80',
+          desc: 'Просторна кухня с централен остров за готвене и закуска, подходяща за отворени дневни.'
+        },
+        {
+          id: 'l1',
+          name: 'Цяла дневна „Осло Комплект“',
+          category: 'Дневна',
+          priceEur: 1290,
+          dimensions: 'Диван 245 см + ТВ модул 180 см + маса',
+          material: 'Дамаска букле + масивни дъбови крака',
+          badge: '-15%',
+          img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+          desc: 'Хармоничен комплект за дневна, включващ триместен диван, холна маса и нисък ТВ шкаф.'
+        },
+        {
+          id: 'l2',
+          name: 'Ъглов диван „Модул Комфорт“',
+          category: 'Дневна',
+          priceEur: 890,
+          dimensions: '275 × 165 × 82 см',
+          material: 'Високоустойчив текстил + покет пружини',
+          badge: 'Топ избор',
+          img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80',
+          desc: 'Удобен ъглов диван с функция сън и просторна ракла под лежанката.'
+        },
+        {
+          id: 'l3',
+          name: 'Минималистична дневна „Топли тонове“',
+          category: 'Дневна',
+          priceEur: 1050,
+          dimensions: 'Секция 240 см + фотьойл',
+          material: 'ПДЧ 18 мм + метална рамка',
+          badge: '',
+          img: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80',
+          desc: 'Уютен сет за малка или средна дневна в неутрална бежово-дървесна палитра.'
+        },
+        {
+          id: 'b1',
+          name: 'Спален комплект „Серена“',
+          category: 'Спалня',
+          priceEur: 1190,
+          dimensions: 'Легло 160×200 + 2 нощни шкафчета + гардероб 200 см',
+          material: 'Тапицирана табла + масив дъб',
+          badge: 'Комплект',
+          img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80',
+          desc: 'Пълно обзавеждане за спалня с повдигащ механизъм на леглото и тихи релси на гардероба.'
+        },
+        {
+          id: 'b2',
+          name: 'Тапицирана спалня „Луна“',
+          category: 'Спалня',
+          priceEur: 640,
+          dimensions: 'За матрак 160 × 200 см',
+          material: 'Мек текстил лен + подматрачна рамка',
+          badge: '',
+          img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80',
+          desc: 'Ниско скандинавско легло с мека облегалка, подходящо за модерни интериори.'
+        },
+        {
+          id: 'd1',
+          name: 'Трапезарен сет „Дъб & 6 стола“',
+          category: 'Трапезария',
+          priceEur: 790,
+          dimensions: 'Маса 180 × 90 см',
+          material: 'Масив дъб + еко кожа/текстил',
+          badge: 'Хит',
+          img: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80',
+          desc: 'Разтегателна трапезна маса в комплект с 6 ергономични стола с плавни линии.'
+        },
+        {
+          id: 'd2',
+          name: 'Кръгла трапезна маса „Арт“',
+          category: 'Трапезария',
+          priceEur: 420,
+          dimensions: 'Диаметър 120 см × 75 см',
+          material: 'МДФ с дъбов фурнир',
+          badge: '',
+          img: 'https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=900&q=80',
+          desc: 'Компактна кръгла маса за 4 души, идеална за градски апартаменти.'
+        },
+        {
+          id: 'o1',
+          name: 'Домашен офис „Фокус“',
+          category: 'Офис',
+          priceEur: 490,
+          dimensions: 'Бюро 140 × 65 см + етажерка',
+          material: 'Метална конструкция + плот орех',
+          badge: 'Нов модел',
+          img: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=80',
+          desc: 'Функционално работно място за дома с канал за кабели и висока библиотека.'
+        },
+        {
+          id: 's1',
+          name: 'Модулен гардероб „Пакс Лайт“',
+          category: 'Съхранение',
+          priceEur: 720,
+          dimensions: '220 × 60 × 236 см',
+          material: 'Бяло ПДЧ + огледални врати',
+          badge: '',
+          img: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=80',
+          desc: 'Просторен гардероб с регулируеми рафтове, лостове за дрехи и вътрешни чекмеджета.'
+        }
+      ];
+
+      const categories = ['Всички', 'Кухни', 'Дневна', 'Спалня', 'Трапезария', 'Офис', 'Съхранение'];
+
+      const cfgState = {
+        layout: 'straight',
+        color: 'white',
+        top: 'oak',
+        length: 3.0
+      };
+
+      const cfgLayouts = [
+        { id: 'straight', label: 'Права', mult: 1.0 },
+        { id: 'lshape', label: 'Ъглова', mult: 1.25 },
+        { id: 'island', label: 'С остров', mult: 1.45 }
+      ];
+
+      const cfgColors = [
+        {
+          id: 'white',
+          label: 'Бял мат',
+          swatch: '#F8F7F4',
+          add: 0,
+          img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80'
+        },
+        {
+          id: 'anthracite',
+          label: 'Антрацит',
+          swatch: '#2C3036',
+          add: 120,
+          img: 'https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1200&q=80'
+        },
+        {
+          id: 'oak',
+          label: 'Натурален дъб',
+          swatch: '#B98D5C',
+          add: 160,
+          img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80'
+        },
+        {
+          id: 'sage',
+          label: 'Салвия зелено',
+          swatch: '#6F8173',
+          add: 140,
+          img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80'
+        }
+      ];
+
+      const cfgTops = [
+        { id: 'oak', label: 'Дъб ламинат', add: 0 },
+        { id: 'stone', label: 'Кварцов камък', add: 260 }
+      ];
+
+      let activeCategory = 'Всички';
+      let searchQuery = '';
+      let sortBy = 'featured';
+      let cart = [];
+      let favs = [];
+
+      function formatEur(val) {
+        return Math.round(val).toLocaleString('bg-BG') + ' €';
+      }
+
+      function formatBgn(val) {
+        return (val * EUR_TO_BGN).toFixed(2).replace('.', ',') + ' лв.';
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function attachImageFallback(img, title) {
+        img.addEventListener('error', () => {
+          img.src = 'https://placehold.co/900x675/EAE4DA/183A37?text=' + encodeURIComponent(title);
+        }, { once: true });
+      }
+
+      function renderCategories() {
+        const container = document.getElementById('category-pills');
+        container.textContent = '';
+        categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          const active = cat === activeCategory;
+          btn.className = 'shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ' +
+            (active ? 'bg-brand text-white' : 'bg-white text-stone-700 border border-stone-200 hover:border-brand');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        const empty = document.getElementById('empty-state');
+        grid.textContent = '';
+
+        let list = products.filter((p) => {
+          const matchCat = activeCategory === 'Всички' || p.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (sortBy === 'price-asc') list.sort((a, b) => a.priceEur - b.priceEur);
+        if (sortBy === 'price-desc') list.sort((a, b) => b.priceEur - a.priceEur);
+
+        if (list.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        list.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200 hover:shadow-lg transition flex flex-col';
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'relative aspect-[4/3] bg-stone-200 overflow-hidden cursor-pointer';
+          const img = document.createElement('img');
+          img.src = p.img;
+          img.alt = p.name;
+          img.className = 'w-full h-full object-cover hover:scale-105 transition duration-500';
+          attachImageFallback(img, p.name);
+          imgWrap.appendChild(img);
+          imgWrap.addEventListener('click', () => openQuickView(p));
+
+          if (p.badge) {
+            const badge = document.createElement('span');
+            badge.className = 'absolute top-3 left-3 bg-white/95 text-stone-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm';
+            badge.textContent = p.badge;
+            imgWrap.appendChild(badge);
+          }
+
+          const favBtn = document.createElement('button');
+          const isFav = favs.includes(p.id);
+          favBtn.className = 'absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition';
+          favBtn.setAttribute('aria-label', 'Любим продукт');
+          favBtn.textContent = isFav ? '♥' : '♡';
+          favBtn.style.color = isFav ? '#D97706' : '#44403C';
+          favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFav(p.id);
+          });
+          imgWrap.appendChild(favBtn);
+
+          const body = document.createElement('div');
+          body.className = 'p-5 flex-1 flex flex-col';
+
+          const cat = document.createElement('div');
+          cat.className = 'text-xs font-semibold text-brand uppercase tracking-wider';
+          cat.textContent = p.category;
+
+          const title = document.createElement('h3');
+          title.className = 'font-bold text-stone-900 text-base mt-1 cursor-pointer hover:text-brand';
+          title.textContent = p.name;
+          title.addEventListener('click', () => openQuickView(p));
+
+          const dims = document.createElement('p');
+          dims.className = 'text-xs text-stone-500 mt-1 mb-4';
+          dims.textContent = p.dimensions;
+
+          const footer = document.createElement('div');
+          footer.className = 'mt-auto flex items-end justify-between gap-2 pt-3 border-t border-stone-100';
+
+          const priceBox = document.createElement('div');
+          const pEur = document.createElement('div');
+          pEur.className = 'text-lg font-extrabold text-stone-900';
+          pEur.textContent = formatEur(p.priceEur);
+          const pBgn = document.createElement('div');
+          pBgn.className = 'text-xs text-stone-500';
+          pBgn.textContent = formatBgn(p.priceEur);
+          priceBox.appendChild(pEur);
+          priceBox.appendChild(pBgn);
+
+          const addBtn = document.createElement('button');
+          addBtn.className = 'bg-stone-900 hover:bg-brand text-white text-xs font-semibold px-4 py-2.5 rounded-full transition shrink-0';
+          addBtn.textContent = 'В количката';
+          addBtn.addEventListener('click', () => addToCart(p));
+
+          footer.appendChild(priceBox);
+          footer.appendChild(addBtn);
+
+          body.appendChild(cat);
+          body.appendChild(title);
+          body.appendChild(dims);
+          body.appendChild(footer);
+
+          card.appendChild(imgWrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      function openQuickView(p) {
+        const modal = document.getElementById('quick-modal');
+        const body = document.getElementById('quick-modal-body');
+        body.textContent = '';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2';
+
+        const imgBox = document.createElement('div');
+        imgBox.className = 'bg-stone-200 aspect-[4/3] md:aspect-auto';
+        const img = document.createElement('img');
+        img.src = p.img;
+        img.alt = p.name;
+        img.className = 'w-full h-full object-cover';
+        attachImageFallback(img, p.name);
+        imgBox.appendChild(img);
+
+        const info = document.createElement('div');
+        info.className = 'p-6 flex flex-col gap-3';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex justify-between items-start gap-2';
+        const cat = document.createElement('span');
+        cat.className = 'text-xs font-bold uppercase text-brand';
+        cat.textContent = p.category;
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'p-1 text-stone-500 hover:text-stone-900 text-lg leading-none';
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+        topRow.appendChild(cat);
+        topRow.appendChild(closeBtn);
+
+        const h = document.createElement('h3');
+        h.className = 'text-xl font-bold text-stone-900';
+        h.textContent = p.name;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-sm text-stone-600';
+        desc.textContent = p.desc;
+
+        const specs = document.createElement('div');
+        specs.className = 'bg-stone-50 rounded-2xl p-3 text-xs text-stone-700 space-y-1';
+        const s1 = document.createElement('div');
+        s1.textContent = 'Размери: ' + p.dimensions;
+        const s2 = document.createElement('div');
+        s2.textContent = 'Материали: ' + p.material;
+        specs.appendChild(s1);
+        specs.appendChild(s2);
+
+        const priceBox = document.createElement('div');
+        priceBox.className = 'pt-2';
+        const pe = document.createElement('div');
+        pe.className = 'text-2xl font-extrabold text-brand';
+        pe.textContent = formatEur(p.priceEur);
+        const pb = document.createElement('div');
+        pb.className = 'text-xs text-stone-500';
+        pb.textContent = formatBgn(p.priceEur);
+        priceBox.appendChild(pe);
+        priceBox.appendChild(pb);
+
+        const btn = document.createElement('button');
+        btn.className = 'mt-auto w-full bg-stone-900 hover:bg-brand text-white font-semibold py-3 rounded-full text-sm transition';
+        btn.textContent = 'Добави в количката';
+        btn.addEventListener('click', () => {
+          addToCart(p);
+          modal.classList.add('hidden');
+        });
+
+        info.appendChild(topRow);
+        info.appendChild(h);
+        info.appendChild(desc);
+        info.appendChild(specs);
+        info.appendChild(priceBox);
+        info.appendChild(btn);
+
+        wrap.appendChild(imgBox);
+        wrap.appendChild(info);
+        body.appendChild(wrap);
+        modal.classList.remove('hidden');
+      }
+
+      function toggleFav(id) {
+        if (favs.includes(id)) {
+          favs = favs.filter((x) => x !== id);
+          showToast('Премахнато от любими');
+        } else {
+          favs.push(id);
+          showToast('Добавено в любими');
+        }
+        updateBadges();
+        renderProducts();
+        renderFavs();
+      }
+
+      function addToCart(item) {
+        const existing = cart.find((c) => c.id === item.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: item.id, name: item.name, priceEur: item.priceEur, img: item.img, qty: 1 });
+        }
+        updateBadges();
+        renderCart();
+        showToast('Добавено: ' + item.name);
+      }
+
+      function updateBadges() {
+        const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+        document.getElementById('cart-count').textContent = String(cartCount);
+        const favBadge = document.getElementById('fav-count');
+        favBadge.textContent = String(favs.length);
+        favBadge.classList.toggle('hidden', favs.length === 0);
+      }
+
+      function renderCart() {
+        const list = document.getElementById('cart-items');
+        list.textContent = '';
+
+        const total = cart.reduce((s, i) => s + i.priceEur * i.qty, 0);
+        document.getElementById('cart-total-eur').textContent = formatEur(total);
+        document.getElementById('cart-total-bgn').textContent = formatBgn(total);
+
+        const pct = Math.min(100, (total / FREE_SHIPPING_EUR) * 100);
+        document.getElementById('free-shipping-bar').style.width = pct + '%';
+        document.getElementById('free-shipping-text').textContent = total >= FREE_SHIPPING_EUR
+          ? 'Поздравления! Имаш безплатна доставка.'
+          : 'Добави още ' + formatEur(FREE_SHIPPING_EUR - total) + ' за безплатна доставка.';
+
+        if (cart.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-sm text-stone-500 text-center py-10';
+          empty.textContent = 'Количката е празна.';
+          list.appendChild(empty);
+          return;
+        }
+
+        cart.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'flex gap-3 items-center bg-stone-50 p-3 rounded-2xl border border-stone-200';
+
+          const img = document.createElement('img');
+          img.src = item.img;
+          img.alt = item.name;
+          img.className = 'w-16 h-16 rounded-xl object-cover shrink-0';
+          attachImageFallback(img, item.name);
+
+          const info = document.createElement('div');
+          info.className = 'flex-1 min-w-0';
+          const title = document.createElement('div');
+          title.className = 'text-sm font-semibold text-stone-900 truncate';
+          title.textContent = item.name;
+          const price = document.createElement('div');
+          price.className = 'text-xs text-stone-500';
+          price.textContent = formatEur(item.priceEur) + ' • ' + formatBgn(item.priceEur);
+
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-2 mt-2';
+          const minus = document.createElement('button');
+          minus.className = 'w-6 h-6 rounded-full bg-white border border-stone-300 text-xs font-bold';
+          minus.textContent = '−';
+          minus.addEventListener('click', () => {
+            item.qty -= 1;
+            if (item.qty <= 0) cart = cart.filter((x) => x.id !== item.id);
+            updateBadges();
+            renderCart();
+          });
+          const qty = document.createElement('span');
+          qty.className = 'text-xs font-bold w-5 text-center';
+          qty.textContent = String(item.qty);
+          const plus = document.createElement('button');
+          plus.className = 'w-6 h-6 rounded-full bg-white border border-stone-300 text-xs font-bold';
+          plus.textContent = '+';
+          plus.addEventListener('click', () => {
+            item.qty += 1;
+            updateBadges();
+            renderCart();
+          });
+
+          controls.appendChild(minus);
+          controls.appendChild(qty);
+          controls.appendChild(plus);
+          info.appendChild(title);
+          info.appendChild(price);
+          info.appendChild(controls);
+
+          row.appendChild(img);
+          row.appendChild(info);
+          list.appendChild(row);
+        });
+      }
+
+      function renderFavs() {
+        const list = document.getElementById('fav-items');
+        list.textContent = '';
+        if (favs.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-sm text-stone-500 text-center py-10';
+          empty.textContent = 'Все още нямаш любими продукти.';
+          list.appendChild(empty);
+          return;
+        }
+        favs.forEach((id) => {
+          const p = products.find((x) => x.id === id);
+          if (!p) return;
+          const row = document.createElement('div');
+          row.className = 'flex gap-3 items-center bg-stone-50 p-3 rounded-2xl border border-stone-200';
+          const img = document.createElement('img');
+          img.src = p.img;
+          img.alt = p.name;
+          img.className = 'w-14 h-14 rounded-xl object-cover shrink-0';
+          attachImageFallback(img, p.name);
+
+          const info = document.createElement('div');
+          info.className = 'flex-1 min-w-0';
+          const t = document.createElement('div');
+          t.className = 'text-sm font-semibold text-stone-900 truncate';
+          t.textContent = p.name;
+          const pr = document.createElement('div');
+          pr.className = 'text-xs text-stone-500';
+          pr.textContent = formatEur(p.priceEur);
+          info.appendChild(t);
+          info.appendChild(pr);
+
+          const add = document.createElement('button');
+          add.className = 'text-xs bg-brand text-white px-3 py-1.5 rounded-full font-semibold';
+          add.textContent = '+ Количка';
+          add.addEventListener('click', () => addToCart(p));
+
+          row.appendChild(img);
+          row.appendChild(info);
+          row.appendChild(add);
+          list.appendChild(row);
+        });
+      }
+
+      function computeCfgPrice() {
+        const layout = cfgLayouts.find((x) => x.id === cfgState.layout);
+        const color = cfgColors.find((x) => x.id === cfgState.color);
+        const top = cfgTops.find((x) => x.id === cfgState.top);
+        const base = cfgState.length * 460 * layout.mult;
+        return Math.round(base + color.add + top.add);
+      }
+
+      function renderConfigurator() {
+        const lBox = document.getElementById('cfg-layouts');
+        lBox.textContent = '';
+        cfgLayouts.forEach((l) => {
+          const btn = document.createElement('button');
+          btn.className = 'py-2 px-2 rounded-xl text-xs font-semibold border transition ' +
+            (cfgState.layout === l.id ? 'bg-brand text-white border-brand' : 'bg-stone-50 text-stone-700 border-stone-200');
+          btn.textContent = l.label;
+          btn.addEventListener('click', () => {
+            cfgState.layout = l.id;
+            renderConfigurator();
+          });
+          lBox.appendChild(btn);
+        });
+
+        const cBox = document.getElementById('cfg-colors');
+        cBox.textContent = '';
+        cfgColors.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.className = 'flex items-center gap-2 py-2 px-3 rounded-xl text-xs font-semibold border transition ' +
+            (cfgState.color === c.id ? 'border-brand bg-brand/5 text-brand' : 'bg-stone-50 text-stone-700 border-stone-200');
+          const dot = document.createElement('span');
+          dot.className = 'w-4 h-4 rounded-full border border-stone-300 shrink-0';
+          dot.style.backgroundColor = c.swatch;
+          const lbl = document.createElement('span');
+          lbl.textContent = c.label;
+          btn.appendChild(dot);
+          btn.appendChild(lbl);
+          btn.addEventListener('click', () => {
+            cfgState.color = c.id;
+            renderConfigurator();
+          });
+          cBox.appendChild(btn);
+        });
+
+        const tBox = document.getElementById('cfg-tops');
+        tBox.textContent = '';
+        cfgTops.forEach((t) => {
+          const btn = document.createElement('button');
+          btn.className = 'py-2 px-3 rounded-xl text-xs font-semibold border transition ' +
+            (cfgState.top === t.id ? 'bg-brand text-white border-brand' : 'bg-stone-50 text-stone-700 border-stone-200');
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => {
+            cfgState.top = t.id;
+            renderConfigurator();
+          });
+          tBox.appendChild(btn);
+        });
+
+        const selLayout = cfgLayouts.find((x) => x.id === cfgState.layout);
+        const selColor = cfgColors.find((x) => x.id === cfgState.color);
+        const price = computeCfgPrice();
+        document.getElementById('cfg-preview-img').src = selColor.img;
+        document.getElementById('cfg-badge').textContent = selLayout.label + ' кухня • ' + cfgState.length.toFixed(1) + ' м';
+        document.getElementById('cfg-length-val').textContent = cfgState.length.toFixed(1) + ' м';
+        document.getElementById('cfg-price-eur').textContent = formatEur(price);
+        document.getElementById('cfg-price-bgn').textContent = formatBgn(price);
+      }
+
+      // Event listeners
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        activeCategory = 'Всички';
+        searchQuery = '';
+        document.getElementById('search-input').value = '';
+        renderCategories();
+        renderProducts();
+      });
+
+      document.querySelectorAll('.room-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-room');
+          renderCategories();
+          renderProducts();
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('cfg-length').addEventListener('input', (e) => {
+        cfgState.length = parseFloat(e.target.value);
+        renderConfigurator();
+      });
+
+      document.getElementById('btn-cfg-add').addEventListener('click', () => {
+        const selLayout = cfgLayouts.find((x) => x.id === cfgState.layout);
+        const selColor = cfgColors.find((x) => x.id === cfgState.color);
+        const selTop = cfgTops.find((x) => x.id === cfgState.top);
+        addToCart({
+          id: 'cfg-' + selLayout.id + '-' + selColor.id + '-' + selTop.id + '-' + cfgState.length,
+          name: 'Кухня по поръчка (' + selLayout.label + ', ' + selColor.label + ', ' + cfgState.length.toFixed(1) + ' м)',
+          priceEur: computeCfgPrice(),
+          img: selColor.img
+        });
+      });
+
+      const cartDrawer = document.getElementById('cart-drawer');
+      const favDrawer = document.getElementById('fav-drawer');
+      document.getElementById('btn-open-cart').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+      document.getElementById('btn-close-cart').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+      cartDrawer.addEventListener('click', (e) => { if (e.target === cartDrawer) cartDrawer.classList.add('hidden'); });
+
+      document.getElementById('btn-open-favs').addEventListener('click', () => favDrawer.classList.remove('hidden'));
+      document.getElementById('btn-close-favs').addEventListener('click', () => favDrawer.classList.add('hidden'));
+      favDrawer.addEventListener('click', (e) => { if (e.target === favDrawer) favDrawer.classList.add('hidden'); });
+
+      document.getElementById('quick-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'quick-modal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('btn-checkout').addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('Количката е празна.');
+          return;
+        }
+        cart = [];
+        updateBadges();
+        renderCart();
+        cartDrawer.classList.add('hidden');
+        showToast('Поръчката е приета успешно (демо)!');
+      });
+
+      // Init
+      renderCategories();
+      renderProducts();
+      renderCart();
+      renderFavs();
+      renderConfigurator();
+      updateBadges();
+    })();
+  </script>
+</body>
+</html>
